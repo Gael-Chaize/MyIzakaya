@@ -9,6 +9,7 @@ const CounterZone := preload("res://counter_zone.gd")
 const ServeDrink := preload("res://serve_drink.gd")
 
 const LAYOUT_PATH := "user://decor_layout.cfg"
+const DEFAULT_LAYOUT_PATH := "res://default_decor_layout.cfg"
 const MOBILE_DEBUG_IMPORT_PATH := "user://mobile_debug_import.cfg"
 const DEBUG_SETTINGS_PATHS := [
 	CookingAppliance.SETTINGS_PATH,
@@ -369,9 +370,8 @@ func _save_layout() -> void:
 
 func _load_layout() -> void:
 	var config := ConfigFile.new()
-	var error := config.load(LAYOUT_PATH)
-	if error == ERR_FILE_NOT_FOUND:
-		return
+	var path := LAYOUT_PATH if FileAccess.file_exists(LAYOUT_PATH) else DEFAULT_LAYOUT_PATH
+	var error := config.load(path)
 	if error != OK:
 		push_warning("Impossible de charger le décor : %s" % error_string(error))
 		return

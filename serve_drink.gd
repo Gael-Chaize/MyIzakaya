@@ -1372,21 +1372,37 @@ func _skewer_drop_bounds(on_grill: bool) -> Rect2:
 		return Rect2(tray.position + rect.position * tray.scale, rect.size * tray.scale).grow(12.0)
 
 	var bounds := Rect2(_skewer_slot_position(0, true), Vector2.ZERO)
-	for slot in range(1, grill_skewer_slots.size()):
-		bounds = bounds.expand(_skewer_slot_position(slot, true))
-	return bounds.grow(45.0)
+	for slot in grill_skewer_slots.size():
+		var center := _skewer_slot_position(slot, true)
+		var texture := grill_skewer_textures[slot]
+		var size := texture.get_size() * grill_skewer_fields[0].value / 100.0 if texture != null else Vector2.ZERO
+		bounds = bounds.merge(Rect2(center - size / 2.0, size))
+	return bounds.grow(24.0)
 
 func _drop_skewer(viewport_point: Vector2) -> void:
 	var point := grill_view.get_global_transform_with_canvas().affine_inverse() * viewport_point
+	var center := point + skewer_grab_offset
 	var from_grill := grill_skewer_slots.has(held_skewer)
-	var target_slots := tray_skewer_slots if from_grill else grill_skewer_slots
-	var empty_slot := target_slots.find(-1)
-	if empty_slot >= 0 and _skewer_drop_bounds(not from_grill).has_point(point):
-		var destination_textures := tray_skewer_textures if from_grill else grill_skewer_textures
-		if destination_textures[empty_slot] != null:
+	var tray_bounds := _skewer_drop_bounds(false)
+	var to_grill := not from_grill or not (tray_bounds.has_point(center) or tray_bounds.has_point(point))
+	var drop_bounds := _skewer_drop_bounds(to_grill)
+	if drop_bounds.has_point(center) or drop_bounds.has_point(point):
+		var drop_point := center if drop_bounds.has_point(center) else point
+		var slots := grill_skewer_slots if to_grill else tray_skewer_slots
+		var textures := grill_skewer_textures if to_grill else tray_skewer_textures
+		var closest_slot := -1
+		var closest_distance := INF
+		for slot in slots.size():
+			if textures[slot] == null or (slots[slot] >= 0 and slots[slot] != held_skewer):
+				continue
+			var distance := drop_point.distance_squared_to(_skewer_slot_position(slot, to_grill))
+			if distance < closest_distance:
+				closest_slot = slot
+				closest_distance = distance
+		if closest_slot >= 0:
 			var source_slots := grill_skewer_slots if from_grill else tray_skewer_slots
 			source_slots[source_slots.find(held_skewer)] = -1
-			target_slots[empty_slot] = held_skewer
+			slots[closest_slot] = held_skewer
 	_release_skewer()
 
 func _handle_grill_input(event: InputEvent) -> void:
@@ -1404,18 +1420,25 @@ func _try_grab_skewer(viewport_point: Vector2, touch_index: int) -> void:
 	if held_skewer >= 0 or _tray_ready():
 		return
 	var point := grill_view.get_global_transform_with_canvas().affine_inverse() * viewport_point
+	var closest := -1
+	var closest_distance := INF
+	var margin := 18.0 if touch_index >= 0 else 6.0
 	for index in range(skewers.size() - 1, -1, -1):
 		var skewer := skewers[index]
 		if skewer == null:
 			continue
-		var bounds := skewer.get_rect().grow(6.0 / skewer.scale.x)
-		if bounds.has_point(skewer.to_local(grill_view.to_global(point))):
-			held_skewer = index
-			skewer_touch = touch_index
-			skewer_grab_offset = skewer.position - point
-			skewer.z_index = DrawOrder.SERVICE_PROPS + 2
-			get_viewport().set_input_as_handled()
-			return
+		var bounds := (skewer.transform * skewer.get_rect()).grow(margin)
+		var distance := point.distance_squared_to(skewer.position)
+		if bounds.has_point(point) and distance < closest_distance:
+			closest = index
+			closest_distance = distance
+	if closest < 0:
+		return
+	held_skewer = closest
+	skewer_touch = touch_index
+	skewer_grab_offset = skewers[closest].position - point
+	skewers[closest].z_index = DrawOrder.SERVICE_PROPS + 2
+	get_viewport().set_input_as_handled()
 
 func _handle_skewer_drag(event: InputEvent) -> bool:
 	if event is InputEventScreenTouch and event.index == skewer_touch and (not event.pressed or event.canceled):
