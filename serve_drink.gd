@@ -139,6 +139,7 @@ var salt_shake_travel := 0.0
 var salt_burst_remaining := 0.0
 var salt_return: Tween
 var salt_particles: CPUParticles2D
+var web_salt_touch_end: JavaScriptObject
 
 var held_skewer := -1
 var skewer_touch := -1
@@ -292,6 +293,11 @@ func setup(world: Node2D, screen: Control, hud: Control, debug_content: VBoxCont
 	grill_view_fields = _add_fields(grill_options, "", ["Hauteur depuis le bas (px)", "Échelle %"], [80, 47], [-4096, 1])
 	grill_knob_fields = _add_fields(grill_options, "Bouton rotatif", ["X dans l’image", "Y dans l’image", "Rayon dans l’image"], [1025, 470, 72], [-4096, -4096, 1])
 	_setup_grill_props(grill_options)
+	if OS.has_feature("web") and salt_particles != null:
+		web_salt_touch_end = JavaScriptBridge.create_callback(_on_web_salt_touch_end)
+		var browser := JavaScriptBridge.get_interface("window")
+		browser.addEventListener("touchend", web_salt_touch_end, true)
+		browser.addEventListener("touchcancel", web_salt_touch_end, true)
 	_load_settings()
 	_apply_settings(0)
 	set_context(false, false)
@@ -544,6 +550,8 @@ func _reset_bottle() -> void:
 	bottle.rotation = 0.0
 
 func _notification(what: int) -> void:
+	if what == NOTIFICATION_APPLICATION_FOCUS_OUT or what == NOTIFICATION_APPLICATION_PAUSED:
+		_release_salt()
 	if what == NOTIFICATION_WM_WINDOW_FOCUS_OUT:
 		_return_empty_tray()
 		_return_tray()
@@ -556,6 +564,12 @@ func _notification(what: int) -> void:
 			_cancel_pint_grab()
 		if served_grab != null:
 			_finish_served_grab(false)
+
+func _exit_tree() -> void:
+	if web_salt_touch_end != null:
+		var browser := JavaScriptBridge.get_interface("window")
+		browser.removeEventListener("touchend", web_salt_touch_end, true)
+		browser.removeEventListener("touchcancel", web_salt_touch_end, true)
 
 func _settings_fields() -> Dictionary:
 	var groups := {
@@ -1585,6 +1599,20 @@ func _handle_salt_drag(event: InputEvent) -> bool:
 		return false
 	return true
 
+func _on_web_salt_touch_end(args: Array) -> void:
+	if not salt_held or salt_touch < 0:
+		return
+	# Capture the browser event even if the canvas does not receive the release.
+	var event: Variant = args[0]
+	if int(event.touches.length) == 0:
+		_release_salt()
+		return
+	var changed: Variant = event.changedTouches
+	for index in int(changed.length):
+		if int(changed[index].identifier) == salt_touch:
+			_release_salt()
+			return
+
 func _salt_origin() -> Vector2:
 	var fields := grill_prop_fields["Sel"]
 	return Vector2(fields[0].value, fields[1].value)
@@ -1620,6 +1648,7 @@ func _release_salt() -> void:
 	if not salt_held:
 		return
 	salt_held = false
+	salt_touch = -1
 	salt_burst_remaining = 0.0
 	salt_particles.emitting = false
 	var shaker: Sprite2D = grill_props["Sel"]
