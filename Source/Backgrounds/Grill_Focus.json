@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "image": "Grill_Focus.png",
+  "width": 1540,
+  "height": 914,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Grill_01",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 1536,
+        "height": 910
+      },
+      "pivot": {
+        "x": 768.0,
+        "y": 455.0
+      },
+      "pivot_atlas": {
+        "x": 770.0,
+        "y": 457.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

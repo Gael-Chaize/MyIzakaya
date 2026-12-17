@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "image": "Chaise.png",
+  "width": 289,
+  "height": 137,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Chair_001",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 285,
+        "height": 133
+      },
+      "pivot": {
+        "x": 142.5,
+        "y": 66.5
+      },
+      "pivot_atlas": {
+        "x": 144.5,
+        "y": 68.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

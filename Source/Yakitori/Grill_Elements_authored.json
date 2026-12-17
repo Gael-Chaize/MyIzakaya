@@ -1,0 +1,351 @@
+{
+  "version": 1,
+  "image": "Grill_Elements_authored.png",
+  "width": 1105,
+  "height": 1052,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Spice",
+      "bbox": {
+        "x": 785,
+        "y": 329,
+        "width": 135,
+        "height": 277
+      },
+      "pivot": {
+        "x": 67.5,
+        "y": 138.5
+      },
+      "pivot_atlas": {
+        "x": 852.5,
+        "y": 467.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Sel",
+      "bbox": {
+        "x": 922,
+        "y": 329,
+        "width": 131,
+        "height": 246
+      },
+      "pivot": {
+        "x": 65.5,
+        "y": 123.0
+      },
+      "pivot_atlas": {
+        "x": 987.5,
+        "y": 452.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Pinceau",
+      "bbox": {
+        "x": 740,
+        "y": 840,
+        "width": 363,
+        "height": 75
+      },
+      "pivot": {
+        "x": 181.5,
+        "y": 37.5
+      },
+      "pivot_atlas": {
+        "x": 921.5,
+        "y": 877.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Pinceau_Static",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 261,
+        "height": 325
+      },
+      "pivot": {
+        "x": 130.5,
+        "y": 162.5
+      },
+      "pivot_atlas": {
+        "x": 132.5,
+        "y": 164.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Bol",
+      "bbox": {
+        "x": 265,
+        "y": 2,
+        "width": 306,
+        "height": 305
+      },
+      "pivot": {
+        "x": 153.0,
+        "y": 152.5
+      },
+      "pivot_atlas": {
+        "x": 418.0,
+        "y": 154.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Plateau",
+      "bbox": {
+        "x": 2,
+        "y": 329,
+        "width": 781,
+        "height": 277
+      },
+      "pivot": {
+        "x": 390.5,
+        "y": 138.5
+      },
+      "pivot_atlas": {
+        "x": 392.5,
+        "y": 467.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Cuite_01",
+      "bbox": {
+        "x": 127,
+        "y": 608,
+        "width": 91,
+        "height": 221
+      },
+      "pivot": {
+        "x": 45.5,
+        "y": 110.5
+      },
+      "pivot_atlas": {
+        "x": 172.5,
+        "y": 718.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Cuite_02",
+      "bbox": {
+        "x": 903,
+        "y": 608,
+        "width": 77,
+        "height": 213
+      },
+      "pivot": {
+        "x": 38.5,
+        "y": 106.5
+      },
+      "pivot_atlas": {
+        "x": 941.5,
+        "y": 714.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Cuite_03",
+      "bbox": {
+        "x": 982,
+        "y": 608,
+        "width": 105,
+        "height": 212
+      },
+      "pivot": {
+        "x": 52.5,
+        "y": 106.0
+      },
+      "pivot_atlas": {
+        "x": 1034.5,
+        "y": 714.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Cuite_04",
+      "bbox": {
+        "x": 793,
+        "y": 608,
+        "width": 108,
+        "height": 213
+      },
+      "pivot": {
+        "x": 54.0,
+        "y": 106.5
+      },
+      "pivot_atlas": {
+        "x": 847.0,
+        "y": 714.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Crue_01",
+      "bbox": {
+        "x": 2,
+        "y": 608,
+        "width": 123,
+        "height": 230
+      },
+      "pivot": {
+        "x": 61.5,
+        "y": 115.0
+      },
+      "pivot_atlas": {
+        "x": 63.5,
+        "y": 723.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Crue_02",
+      "bbox": {
+        "x": 2,
+        "y": 840,
+        "width": 103,
+        "height": 210
+      },
+      "pivot": {
+        "x": 51.5,
+        "y": 105.0
+      },
+      "pivot_atlas": {
+        "x": 53.5,
+        "y": 945.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Crue_03",
+      "bbox": {
+        "x": 107,
+        "y": 840,
+        "width": 78,
+        "height": 210
+      },
+      "pivot": {
+        "x": 39.0,
+        "y": 105.0
+      },
+      "pivot_atlas": {
+        "x": 146.0,
+        "y": 945.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Grille_Crue_04",
+      "bbox": {
+        "x": 187,
+        "y": 840,
+        "width": 90,
+        "height": 209
+      },
+      "pivot": {
+        "x": 45.0,
+        "y": 104.5
+      },
+      "pivot_atlas": {
+        "x": 232.0,
+        "y": 944.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Plateau_Crue_01",
+      "bbox": {
+        "x": 220,
+        "y": 608,
+        "width": 299,
+        "height": 219
+      },
+      "pivot": {
+        "x": 149.5,
+        "y": 109.5
+      },
+      "pivot_atlas": {
+        "x": 369.5,
+        "y": 717.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Plateau_Crue_02",
+      "bbox": {
+        "x": 279,
+        "y": 840,
+        "width": 257,
+        "height": 203
+      },
+      "pivot": {
+        "x": 128.5,
+        "y": 101.5
+      },
+      "pivot_atlas": {
+        "x": 407.5,
+        "y": 941.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Plateau_Crue_03",
+      "bbox": {
+        "x": 521,
+        "y": 608,
+        "width": 270,
+        "height": 213
+      },
+      "pivot": {
+        "x": 135.0,
+        "y": 106.5
+      },
+      "pivot_atlas": {
+        "x": 656.0,
+        "y": 714.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Brochette_Plateau_Crue_04",
+      "bbox": {
+        "x": 538,
+        "y": 840,
+        "width": 200,
+        "height": 201
+      },
+      "pivot": {
+        "x": 100.0,
+        "y": 100.5
+      },
+      "pivot_atlas": {
+        "x": 638.0,
+        "y": 940.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

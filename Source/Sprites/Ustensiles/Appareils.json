@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "image": "Appareils.png",
+  "width": 795,
+  "height": 562,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Appareils_01",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 791,
+        "height": 278
+      },
+      "pivot": {
+        "x": 395.5,
+        "y": 139.0
+      },
+      "pivot_atlas": {
+        "x": 397.5,
+        "y": 141.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    },
+    {
+      "name": "Appareils_02",
+      "bbox": {
+        "x": 2,
+        "y": 282,
+        "width": 791,
+        "height": 278
+      },
+      "pivot": {
+        "x": 395.5,
+        "y": 139.0
+      },
+      "pivot_atlas": {
+        "x": 397.5,
+        "y": 421.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "image": "Biere_01.png",
+  "width": 541,
+  "height": 1258,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Bouteille01_01",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 537,
+        "height": 1254
+      },
+      "pivot": {
+        "x": 268.5,
+        "y": 627.0
+      },
+      "pivot_atlas": {
+        "x": 270.5,
+        "y": 629.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

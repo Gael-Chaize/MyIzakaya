@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "image": "PlanDeTravail_Defaut.png",
+  "width": 1778,
+  "height": 891,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "PlanDeTravail_Defaut_01",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 1774,
+        "height": 887
+      },
+      "pivot": {
+        "x": 887.0,
+        "y": 443.5
+      },
+      "pivot_atlas": {
+        "x": 889.0,
+        "y": 445.5
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}

@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "image": "Pinte01_01.png",
+  "width": 506,
+  "height": 516,
+  "coordinates": "pixels; origin top-left; x right; y down; bbox = x,y,width,height; pivot relative to bbox top-left",
+  "captures": [
+    {
+      "name": "Pinte01_01",
+      "bbox": {
+        "x": 2,
+        "y": 2,
+        "width": 502,
+        "height": 512
+      },
+      "pivot": {
+        "x": 251.0,
+        "y": 256.0
+      },
+      "pivot_atlas": {
+        "x": 253.0,
+        "y": 258.0
+      },
+      "visible": true,
+      "opacity": 1.0
+    }
+  ]
+}
