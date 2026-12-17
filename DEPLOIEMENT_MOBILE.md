@@ -19,3 +19,5 @@ Le jeu peut être publié sur GitHub Pages et installé depuis Chrome comme appl
 1. Ouvrir l’URL HTTPS dans Chrome, attendre que le jeu soit chargé et choisir **Installer** dans le menu. Lancer ensuite le jeu depuis son icône une première fois avec Internet. [Installation dans Chrome Android](https://support.google.com/chrome/answer/9658361?hl=fr)
 2. Vérifier le catalogue du décor et le chargement des sprites. Modifier le décor, fermer le jeu puis le rouvrir en mode avion depuis son icône. Vérifier que le jeu démarre et que le décor personnalisé est conservé.
 3. Après un nouveau déploiement, rouvrir le jeu en ligne et toucher **Installer la mise à jour** si le bouton apparaît. Garder la même URL et le même profil Chrome pour retrouver la sauvegarde locale `user://decor_layout.cfg`.
+
+Au premier lancement de cette version sur Android, le jeu importe les réglages debug du laptop depuis `mobile_debug/`. Les modifications effectuées ensuite sur le téléphone sont sauvegardées dans ce profil Chrome.

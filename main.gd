@@ -9,6 +9,14 @@ const CounterZone := preload("res://counter_zone.gd")
 const ServeDrink := preload("res://serve_drink.gd")
 
 const LAYOUT_PATH := "user://decor_layout.cfg"
+const MOBILE_DEBUG_IMPORT_PATH := "user://mobile_debug_import.cfg"
+const DEBUG_SETTINGS_PATHS := [
+	CookingAppliance.SETTINGS_PATH,
+	CounterZone.SETTINGS_PATH,
+	DialogueBubble.SETTINGS_PATH,
+	GameClock.SETTINGS_PATH,
+	ServeDrink.SETTINGS_PATH,
+]
 
 @onready var hud: Control = $HUD/Controls
 @onready var debug_overlay: ColorRect = $HUD/Controls/DebugOverlay
@@ -36,6 +44,8 @@ var scale_field: SpinBox
 var selection_box: ReferenceRect
 
 func _ready() -> void:
+	if OS.has_feature("web_android"):
+		_import_mobile_debug_settings()
 	$Backdrop.z_index = DrawOrder.BACKDROP
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
 	decor = Node2D.new()
@@ -75,6 +85,35 @@ func _ready() -> void:
 	add_child(animation_timer)
 	animation_timer.timeout.connect(_animate_clients)
 	animation_timer.start(1.0)
+
+func _import_mobile_debug_settings() -> void:
+	var progress := ConfigFile.new()
+	progress.load(MOBILE_DEBUG_IMPORT_PATH)
+	for path: String in DEBUG_SETTINGS_PATHS:
+		var filename := path.get_file()
+		if progress.get_value("imported", filename, false):
+			continue
+		var snapshot := ConfigFile.new()
+		var error := snapshot.load("res://mobile_debug/" + filename)
+		if error != OK:
+			push_warning("Impossible de lire la copie des réglages %s : %s" % [filename, error_string(error)])
+			continue
+		var settings := ConfigFile.new()
+		settings.load(path)
+		for section in snapshot.get_sections():
+			for key in snapshot.get_section_keys(section):
+				settings.set_value(section, key, snapshot.get_value(section, key))
+		error = _save_import_config(settings, path)
+		if error == OK:
+			progress.set_value("imported", filename, true)
+			error = _save_import_config(progress, MOBILE_DEBUG_IMPORT_PATH)
+		if error != OK:
+			push_warning("Impossible de terminer l’import des réglages %s : %s" % [filename, error_string(error)])
+
+func _save_import_config(config: ConfigFile, path: String) -> Error:
+	var temporary_path := path + ".tmp"
+	var error := config.save(temporary_path)
+	return DirAccess.rename_absolute(temporary_path, path) if error == OK else error
 
 func _build_editor() -> void:
 	editor_button = Button.new()
